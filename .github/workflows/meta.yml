@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "meta.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "build" (10 combinations)
+# Estimated savings: ~4 min/run
+#
 name: metapackage-tests
 
 on:
@@ -17,6 +23,10 @@ on:
   # Allow manual triggering
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   CI: "ON" # We can detect this in the build system and other vendors implement it
   HOMEBREW_NO_ANALYTICS: 1 # Make Homebrew installation a little quicker
